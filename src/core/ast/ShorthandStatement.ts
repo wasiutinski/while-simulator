@@ -27,6 +27,13 @@ export class ShorthandStatement extends Statement {
         return this.innerStatement.toString(tabs);
     }
 
+    public macroExpanded(): Statement {
+        return new ShorthandStatement(
+            this.innerStatement.macroExpanded(),
+            this.type,
+        );
+    }
+
     public getChildren(): Statement[] {
         return [this.innerStatement];
     }

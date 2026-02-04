@@ -42,6 +42,13 @@ export class StatementSequence extends Statement {
             .join('\n')
     }
 
+    public macroExpanded(): Statement {
+        return new StatementSequence(
+            this.innerStatements
+                .map(s => s.macroExpanded())
+        );
+    }
+
     public getChildren(): Statement[] {
         return this.innerStatements;
     }

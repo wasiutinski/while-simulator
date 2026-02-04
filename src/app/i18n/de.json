@@ -35,7 +35,9 @@
         "downloadFile": "Herunterladen",
         "documentation": "Dokumentation",
         "examples": "Beispiele",
-        "thirdPartyLicenses": "Open-Source-Lizenzen"
+        "thirdPartyLicenses": "Open-Source-Lizenzen",
+        "openMacroExpansion": "Zeige macro expansion",
+        "macroExpansionTitle": "Macro expansion"
     },
     "executionPanel": {
         "panelExplanation": "In diesem Panel können Sie ihr Programm testen. Parameter können an das Programm übergeben, indem Eingabevariablen verwendet werden. Alle anderen Variablen haben zu Beginn den Wert Null. Nach dem Festlegen der Eingabevariablen können Sie die Programmausführung starten.",

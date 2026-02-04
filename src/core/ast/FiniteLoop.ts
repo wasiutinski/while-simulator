@@ -43,4 +43,12 @@ export class FiniteLoop extends Loop {
             `${indent}END`
         );
     }
+
+    public macroExpanded(): Statement {
+        return new FiniteLoop(
+            this.position,
+            this.innerStatement.macroExpanded(),
+            this.loopVariableIdentifier,
+        );
+    }
 }

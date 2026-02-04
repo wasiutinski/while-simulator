@@ -7,7 +7,7 @@ export function MacroExpansion() {
 
     return (
         <StaticDraftJSEditor
-            programText={executionManager?.getProgram().rootStatement.toString(0) ?? ""}
+            programText={executionManager?.getProgram().rootStatement.macroExpanded().toString(0) ?? ""}
         />
     );
 }

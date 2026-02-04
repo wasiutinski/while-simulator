@@ -43,4 +43,13 @@ export class WhileLoop extends Loop {
             `${indent}END`
         );
     }
+
+    public macroExpanded(): Statement {
+        return new WhileLoop(
+            this.position,
+            this.innerStatement.macroExpanded(),
+            this.loopVariableIdentifier,
+            this.breakValue,
+        );
+    }
 }

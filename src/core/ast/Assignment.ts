@@ -1,5 +1,7 @@
 import { Configuration } from '../interpreter/Configuration';
+import { FiniteLoop } from './FiniteLoop';
 import { Statement, StatementPosition } from './Statement';
+import { StatementSequence } from './StatementSequence';
 
 export interface AssignmentOperand {
     readonly sign: 1 | -1;
@@ -64,6 +66,56 @@ export class Assignment extends Statement {
                 ];
             }).join(" ")
         );
+    }
+
+    public macroExpanded(): Statement {
+        const i0 = this.operands[0]?.valueOrVariableIdentifier;
+        const i1 = this.operands[1]?.valueOrVariableIdentifier;
+        const s1 = this.operands[1]?.sign;
+        const dest = this.destinationVariableIdentifier;
+
+        if(typeof i0 === "string" && typeof i1 === "number")
+            return this;
+        // x := y
+        if(typeof i0 === "string" && i1 === undefined)
+            return new Assignment(this.position, dest, [
+                { sign: 1, valueOrVariableIdentifier: i0 },
+                { sign: 1, valueOrVariableIdentifier: 0 }
+            ]);
+        // x := y + z   or   x := y - z
+        if(typeof i0 === "string" && typeof i1 === "string")
+            return new StatementSequence([
+                // x := y
+                new Assignment(this.position, dest, [
+                    { sign: 1, valueOrVariableIdentifier: i0 }
+                ]),
+                // x := x + z   or   x := x - z
+                new FiniteLoop(this.position,
+                    new Assignment(this.position, dest, [
+                        { sign: 1, valueOrVariableIdentifier: dest },
+                        { sign: s1, valueOrVariableIdentifier: i1 }
+                    ]),
+                    i1
+                )
+            ]);
+        // x := n
+        if(typeof i0 === "number" && i1 === undefined)
+            return new StatementSequence([
+                // x := 0
+                new FiniteLoop(this.position, 
+                    new Assignment(this.position, dest, [
+                        { sign: 1, valueOrVariableIdentifier: dest },
+                        { sign: -1, valueOrVariableIdentifier: 1 }
+                    ]),
+                    dest
+                ),
+                // x := x + n
+                new Assignment(this.position, dest, [
+                    { sign: 1, valueOrVariableIdentifier: dest },
+                    { sign: 1, valueOrVariableIdentifier: i0 }
+                ]),
+            ]);
+        throw new Error(`Other Assignment shorthands should not exist: ${i0}(${typeof i0}) ${i1}(${typeof i1})`);
     }
 
     public getChildren(): Statement[] {

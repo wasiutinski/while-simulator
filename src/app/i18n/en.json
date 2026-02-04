@@ -35,7 +35,9 @@
         "downloadFile": "Download",
         "documentation": "Documentation (DE)",
         "examples": "Example programs",
-        "thirdPartyLicenses": "Open source licenses"
+        "thirdPartyLicenses": "Open source licenses",
+        "openMacroExpansion": "Show macro expansion",
+        "macroExpansionTitle": "Macro expansion"
     },
     "executionPanel": {
         "panelExplanation": "You can use this panel to test your program. Parameters can be passed to the program by using input variables. All other variables are initially set to zero. After setting up the input variables, you can start the program execution.",

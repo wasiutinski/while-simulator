@@ -46,5 +46,7 @@ export abstract class Statement {
 
     public abstract toString(tabs: number): string;
 
+    public abstract macroExpanded(): Statement;
+
     public abstract getChildren(): Statement[];
 }
