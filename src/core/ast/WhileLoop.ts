@@ -34,4 +34,13 @@ export class WhileLoop extends Loop {
 
         yield 'whileLoopEnd';
     }
+
+    public toString(tabs: number): string {
+        const indent = '\t'.repeat(tabs);
+        return (
+            `${indent}\nWHILE ${this.loopVariableIdentifier} != ${this.breakValue} DO\n` +
+            `${this.innerStatement.toString(tabs + 1)}\n` +
+            `${indent}END`
+        );
+    }
 }

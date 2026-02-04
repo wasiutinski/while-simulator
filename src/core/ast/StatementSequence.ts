@@ -36,6 +36,12 @@ export class StatementSequence extends Statement {
         }
     }
 
+    public toString(tabs: number): string {
+        return this.innerStatements
+            .map(s => s.toString(tabs))
+            .join('\n')
+    }
+
     public getChildren(): Statement[] {
         return this.innerStatements;
     }

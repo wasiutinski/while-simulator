@@ -156,4 +156,8 @@ export class ExecutionManager {
             programInfoSlice.actions.setIsExecutorOutdated(false)
         );
     }
+
+    public getProgram(): Program {
+        return this.program;
+    }
 }

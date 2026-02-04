@@ -23,6 +23,10 @@ export class ShorthandStatement extends Statement {
         return this.innerStatement.execute(initialConfiguration);
     }
 
+    public toString(tabs: number): string {
+        return this.innerStatement.toString(tabs);
+    }
+
     public getChildren(): Statement[] {
         return [this.innerStatement];
     }

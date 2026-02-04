@@ -9,6 +9,7 @@ import { uiSettingsSlice } from '../../../../store/uiSettings';
 import { programInfoSlice } from '../../../../store/programInfo';
 import { OpenFileButton } from '../OpenFileButton';
 import { DownloadFileButton } from '../DownloadFileButton';
+import { ShowMacroExpansionButton } from '../macroExpansion/ShowMacroExpansionButton';
 
 export function DraftJSEditor() {
     const { t } = useTranslation('editor');
@@ -22,7 +23,7 @@ export function DraftJSEditor() {
         <Card>
             <Card.Header>
                 <span className="align-middle me-2">{t('codeEditor')}</span>{' '}
-                <OpenFileButton /> <DownloadFileButton />
+                <OpenFileButton /> <DownloadFileButton /> <ShowMacroExpansionButton />
                 {!isRightPanelShown ? (
                     <Button
                         className="float-end"

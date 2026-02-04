@@ -44,5 +44,7 @@ export abstract class Statement {
         initialConfiguration: Configuration
     ): ExecutionGenerator;
 
+    public abstract toString(tabs: number): string;
+
     public abstract getChildren(): Statement[];
 }

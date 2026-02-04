@@ -53,6 +53,19 @@ export class Assignment extends Statement {
         yield new Configuration(this, variables);
     }
 
+    public toString(tabs: number): string {
+        const indent = '\t'.repeat(tabs);
+        return (
+            `${indent}${this.destinationVariableIdentifier} := ` +
+            this.operands.flatMap(operand => {
+                return [
+                    (operand.sign === 1 ? "+" : "-"),
+                    operand.valueOrVariableIdentifier,
+                ];
+            }).join(" ")
+        );
+    }
+
     public getChildren(): Statement[] {
         return [];
     }

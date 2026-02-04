@@ -34,4 +34,13 @@ export class FiniteLoop extends Loop {
 
         yield 'finiteLoopEnd';
     }
+
+    public toString(tabs: number): string {
+        const indent = '\t'.repeat(tabs);
+        return (
+            `${indent}LOOP ${this.loopVariableIdentifier} DO\n` +
+            `${this.innerStatement.toString(tabs + 1)}\n` +
+            `${indent}END`
+        );
+    }
 }
